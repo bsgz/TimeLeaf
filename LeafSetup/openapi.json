@@ -1,0 +1,9 @@
+{
+ "openapi":"3.1.0","info":{"title":"TimeLeaf read-only usage API","version":"3.3.2"},
+ "servers":[{"url":"http://127.0.0.1:47831"},{"url":"https://{ip}:47832","variables":{"ip":{"default":"192.168.1.20","description":"Configured private IPv4 address with trusted TLS certificate"}}}],
+ "security":[{"readToken":[]}],"paths":{"/v1/usage":{"get":{"operationId":"usage","summary":"Query [from,to), maximum 366 days, local timezone if not specified","parameters":[{"in":"query","name":"from","required":true,"schema":{"type":"string","example":"2026-12-19T09:00"}},{"in":"query","name":"to","required":true,"schema":{"type":"string","example":"2026-12-19T18:00"}}],"responses":{"200":{"description":"Recorded usage in seconds","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Report"}}}},"400":{"description":"Invalid interval"},"401":{"description":"Missing or invalid token"},"403":{"description":"Origin or IP denied"},"429":{"description":"Busy"}}}}},
+ "components":{"securitySchemes":{"readToken":{"type":"http","scheme":"bearer"}},"schemas":{
+ "Report":{"type":"object","properties":{"from":{"type":"string"},"to":{"type":"string"},"timeZone":{"type":"string"},"recordedSeconds":{"type":"number"},"desktopSeconds":{"type":"number"},"focusSeconds":{"type":"number"},"legacySeconds":{"type":"number"},"apps":{"type":"array","items":{"$ref":"#/components/schemas/App"}}}},
+ "App":{"type":"object","properties":{"id":{"type":"string"},"focusSeconds":{"type":"number"},"openSeconds":{"type":"number"},"windowFocusSeconds":{"type":"number"},"backgroundSeconds":{"type":"number"},"focusRatio":{"type":["number","null"],"minimum":0,"maximum":1},"sites":{"type":"array","items":{"type":"object","properties":{"host":{"type":"string"},"seconds":{"type":"number"}}}}}}
+ }}
+}

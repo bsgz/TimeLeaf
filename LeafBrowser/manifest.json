@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "时叶 · 浏览器助手",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "配对后，仅把当前焦点网页的域名发送给本机时叶，由桌面端计算使用时长。",
+  "incognito": "not_allowed",
+  "permissions": ["tabs", "storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_popup": "popup.html", "default_title": "时叶 · 浏览器助手" },
+  "icons": {"16":"icon16.png", "32":"icon32.png", "48":"icon48.png", "128":"icon128.png"},
+  "content_security_policy": {"extension_pages":"script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:47831; base-uri 'none'; form-action 'none';"}
+}

@@ -1,0 +1,251 @@
+<Window xmlns:local="clr-namespace:TimeLeaf" x:Class="TimeLeaf.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="时叶 · 应用时长" Width="1060" Height="806" MinWidth="884" MinHeight="680" WindowStartupLocation="CenterScreen" Background="#F4F7F6" Foreground="#18352F" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <ControlTemplate x:Key="ScrollPage" TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+  <Style TargetType="ScrollBar">
+   <Style.Triggers>
+    <Trigger Property="Orientation" Value="Vertical">
+     <Setter Property="Width" Value="14"/>
+     <Setter Property="MinHeight" Value="32"/>
+     <Setter Property="Template">
+      <Setter.Value>
+       <ControlTemplate TargetType="ScrollBar">
+        <Grid x:Name="LeafRail" Background="Transparent" Margin="0,2" SnapsToDevicePixels="True">
+         <Border x:Name="Rail" Background="#18116657" Width="6" CornerRadius="3"/>
+         <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True" Focusable="False">
+          <Track.DecreaseRepeatButton><RepeatButton Template="{StaticResource ScrollPage}" Command="ScrollBar.PageUpCommand" Focusable="False"/></Track.DecreaseRepeatButton>
+          <Track.Thumb>
+           <Thumb Cursor="Hand" Focusable="False" MinHeight="16">
+            <Thumb.Template>
+             <ControlTemplate TargetType="Thumb">
+              <Grid Background="Transparent">
+               <Border x:Name="Pill" Background="#116657" CornerRadius="5" Width="8" Opacity="0.48" RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform><ScaleTransform ScaleX="0.75"/></Border.RenderTransform>
+               </Border>
+              </Grid>
+              <ControlTemplate.Triggers>
+               <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Pill" Property="Opacity" Value="0.85"/>
+                <Setter TargetName="Pill" Property="RenderTransform"><Setter.Value><ScaleTransform/></Setter.Value></Setter>
+               </Trigger>
+               <MultiTrigger>
+                <MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="Tag" Value="motion"/></MultiTrigger.Conditions>
+                <MultiTrigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" From="0.48" To="0.85" Duration="0:0:0.14" FillBehavior="Stop"/></Storyboard></BeginStoryboard></MultiTrigger.EnterActions>
+                <MultiTrigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" From="0.85" To="0.48" Duration="0:0:0.16" FillBehavior="Stop"/></Storyboard></BeginStoryboard></MultiTrigger.ExitActions>
+               </MultiTrigger>
+               <Trigger Property="IsDragging" Value="True"><Setter TargetName="Pill" Property="Opacity" Value="1"/><Setter TargetName="Pill" Property="Background" Value="#0B5747"/><Setter TargetName="Pill" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1.125"/></Setter.Value></Setter></Trigger>
+              </ControlTemplate.Triggers>
+             </ControlTemplate>
+            </Thumb.Template>
+            <Thumb.Tag><DynamicResource ResourceKey="Motion"/></Thumb.Tag>
+           </Thumb>
+          </Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Template="{StaticResource ScrollPage}" Command="ScrollBar.PageDownCommand" Focusable="False"/></Track.IncreaseRepeatButton>
+         </Track>
+        </Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Rail" Property="Background" Value="#29116657"/></Trigger></ControlTemplate.Triggers>
+       </ControlTemplate>
+      </Setter.Value>
+     </Setter>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style TargetType="Button"><Setter Property="Tag" Value="{DynamicResource Motion}"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#455E59"/><Setter Property="Padding" Value="16,8"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" CornerRadius="8" RenderTransformOrigin="0.5,0.5"><Border.RenderTransform><ScaleTransform x:Name="Press"/></Border.RenderTransform><Grid><Border x:Name="Hover" Background="#190B765D" CornerRadius="8" Opacity="0"/><ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions><Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger><MultiTrigger><MultiTrigger.Conditions><Condition Property="IsPressed" Value="True"/><Condition Property="Tag" Value="motion"/></MultiTrigger.Conditions>
+     <MultiTrigger.EnterActions><BeginStoryboard><Storyboard>
+      <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="ScaleX" To="0.93" Duration="0:0:0.08"/>
+      <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="ScaleY" To="0.93" Duration="0:0:0.08"/>
+     </Storyboard></BeginStoryboard></MultiTrigger.EnterActions>
+     <MultiTrigger.ExitActions><BeginStoryboard><Storyboard>
+      <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="ScaleX" From="0.93" To="1" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+      <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="ScaleY" From="0.93" To="1" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+     </Storyboard></BeginStoryboard></MultiTrigger.ExitActions></MultiTrigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Background" Value="#95FFFFFF"/><Setter Property="Padding" Value="8,5"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="BorderBrush" Value="#CADAD5"/></Style>
+  <Style x:Key="sub" TargetType="TextBlock"><Setter Property="Foreground" Value="#566F69"/><Setter Property="FontSize" Value="13"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style x:Key="num" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="32"/><Setter Property="Margin" Value="0,4,0,0"/></Style>
+  <!-- The two fields share the same frosted surface; only their input parts differ. -->
+  <Style x:Key="FilterRim" TargetType="Border">
+   <Setter Property="CornerRadius" Value="10"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="BorderBrush" Value="#50236F5F"/>
+   <Setter Property="Background" Value="#60FFFFFF"/>
+  </Style>
+  <Style x:Key="FilterHalo" TargetType="Border">
+   <Setter Property="CornerRadius" Value="10"/>
+   <Setter Property="BorderThickness" Value="2"/>
+   <Setter Property="BorderBrush" Value="#11745B"/>
+   <Setter Property="IsHitTestVisible" Value="False"/>
+   <Setter Property="Visibility" Value="Hidden"/>
+  </Style>
+  <Style x:Key="AppSearch" TargetType="TextBox">
+   <Setter Property="Height" Value="40"/>
+   <Setter Property="Foreground" Value="#18352F"/>
+   <Setter Property="CaretBrush" Value="#116657"/>
+   <Setter Property="SelectionBrush" Value="#218D75"/>
+   <Setter Property="SelectionOpacity" Value="0.3"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TextBox">
+      <Grid Background="Transparent" MouseEnter="FilterEnter" MouseLeave="FilterLeave">
+       <local:Glass CornerRadius="10" IsHitTestVisible="False"/>
+       <Border Style="{StaticResource FilterRim}"/>
+       <Border x:Name="Wash" Background="#15127560" CornerRadius="10" Opacity="0" IsHitTestVisible="False"/>
+       <Border x:Name="Halo" Style="{StaticResource FilterHalo}"/>
+       <Path x:Name="Lens" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0"
+             Stroke="#43675E" StrokeThickness="1.7" StrokeEndLineCap="Round" IsHitTestVisible="False"
+             Data="M 12,6.5 A 5.5,5.5 0 1 1 1,6.5 A 5.5,5.5 0 1 1 12,6.5 M 10.5,10.5 L 15,15"/>
+       <ScrollViewer x:Name="PART_ContentHost" Margin="36,3,34,3" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+       <TextBlock x:Name="Hint" Text="搜索应用" Margin="36,0,34,0" Foreground="#48665D" TextTrimming="CharacterEllipsis"
+                  VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed"/>
+       <Button x:Name="ClearQuery" AutomationProperties.Name="清空搜索" ToolTip="清空搜索 (Esc)" Click="ClearAppSearch"
+               Cursor="Hand" Focusable="False" IsTabStop="False" HorizontalAlignment="Right" VerticalAlignment="Center"
+               Width="28" Height="28" Padding="0" Margin="0,0,6,0">
+        <Path Stroke="#245D50" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 1,1 L 10,10 M 10,1 L 1,10"/>
+       </Button>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="Text" Value="">
+        <Setter TargetName="Hint" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="ClearQuery" Property="Visibility" Value="Collapsed"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocusWithin" Value="True">
+        <Setter TargetName="Halo" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="Lens" Property="Stroke" Value="#11745B"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="OrderOption" TargetType="ComboBoxItem">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Foreground" Value="#18352F"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ComboBoxItem">
+      <Grid Height="38" Margin="0,1" Background="Transparent" MouseEnter="FilterEnter" MouseLeave="FilterLeave"
+            PreviewMouseLeftButtonDown="FilterPress" RenderTransformOrigin="0.5,0.5">
+       <Border x:Name="Selection" CornerRadius="8"/>
+       <Border x:Name="Wash" CornerRadius="8" Background="#18116955" Opacity="0" IsHitTestVisible="False"/>
+       <ContentPresenter ContentSource="Content" Margin="12,0,32,0" VerticalAlignment="Center"/>
+       <Path x:Name="Tick" Visibility="Hidden" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
+             Data="M 0,6 L 4,10 L 12,1" Stroke="#0E6954" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+       <Border x:Name="Highlight" CornerRadius="8" BorderBrush="#319174" BorderThickness="1" Visibility="Hidden" IsHitTestVisible="False"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsSelected" Value="True">
+        <Setter TargetName="Selection" Property="Background" Value="#CCCBEDDD"/>
+        <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+        <Setter Property="Foreground" Value="#0A5746"/>
+        <Setter Property="FontWeight" Value="DemiBold"/>
+       </Trigger>
+       <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Highlight" Property="Visibility" Value="Visible"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="AppOrder" TargetType="ComboBox">
+   <Setter Property="Height" Value="40"/>
+   <Setter Property="Foreground" Value="#18352F"/>
+   <Setter Property="ItemContainerStyle" Value="{StaticResource OrderOption}"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ComboBox">
+      <Grid>
+       <Grid Background="Transparent" MouseEnter="FilterEnter" MouseLeave="FilterLeave" PreviewMouseLeftButtonDown="FilterPress" RenderTransformOrigin="0.5,0.5">
+        <local:Glass CornerRadius="10" IsHitTestVisible="False"/>
+        <Border Style="{StaticResource FilterRim}"/>
+        <Border x:Name="Wash" Background="#19127560" CornerRadius="10" Opacity="0" IsHitTestVisible="False"/>
+        <Border x:Name="Halo" Style="{StaticResource FilterHalo}"/>
+        <Path Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Stroke="#116657" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 1,1 H 15 M 1,6 H 11 M 1,11 H 7"/>
+        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                          Margin="36,0,32,0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <Path x:Name="Chevron" Margin="0,0,14,0" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M 0,0 L 5,5 L 10,0"
+              Stroke="#116657" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" RenderTransformOrigin="0.5,0.5"/>
+        <ToggleButton Focusable="False" IsTabStop="False" Cursor="Hand" ClickMode="Press"
+                      IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+         <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent" CornerRadius="10"/></ControlTemplate></ToggleButton.Template>
+        </ToggleButton>
+       </Grid>
+       <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+              IsOpen="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}" HorizontalOffset="-10" VerticalOffset="-4">
+        <Border Padding="10" Background="Transparent">
+         <Grid Width="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}">
+          <Border CornerRadius="12" Background="#F7FCFA" BorderBrush="#85FFFFFF" BorderThickness="1">
+           <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="2" Color="#164F44" Opacity="0.22"/></Border.Effect>
+          </Border>
+          <Border x:Name="FrostedMenu" Margin="1" CornerRadius="11"/>
+          <ScrollViewer Margin="6" MaxHeight="{TemplateBinding MaxDropDownHeight}" Focusable="False" CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+           <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+          </ScrollViewer>
+         </Grid>
+        </Border>
+       </Popup>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Halo" Property="Visibility" Value="Visible"/></Trigger>
+       <Trigger Property="IsDropDownOpen" Value="True">
+        <Setter TargetName="Halo" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="Chevron" Property="RenderTransform"><Setter.Value><RotateTransform Angle="180"/></Setter.Value></Setter>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Name="Scenery">
+  <local:Glass CornerRadius="0" DockPanel.Dock="Top"  Padding="32,16"><DockPanel>
+   <StackPanel Orientation="Horizontal"><Image Name="Logo" Width="36" Height="36"/><TextBlock Text="时叶" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,40,0"/><Button Name="Overview" Content="使用概览" Click="Page"/><Button Name="Detail" Content="应用运行明细" Click="Page"/></StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><TextBlock Name="Status" Text="●  正在记录" Foreground="#11745B" VerticalAlignment="Center" Margin="0,0,16,0" FontSize="13"/><Button Content="设置" Click="Options" Background="#EFF4F2"/></StackPanel>
+  </DockPanel></local:Glass>
+  <local:Glass DockPanel.Dock="Bottom" CornerRadius="0" Margin="0,12,0,0" Padding="32,8"><TextBlock Name="Foot" TextWrapping="Wrap" Style="{StaticResource sub}"/></local:Glass>
+  <Grid Margin="28,16,28,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <local:Glass Padding="8,5" CornerRadius="12"><DockPanel><StackPanel Name="Periods" Orientation="Horizontal" DockPanel.Dock="Right"><Button Content="日"/><Button Content="周"/><Button Content="月"/><Button Content="年"/><Button Content="自定义"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><Button Content="❮" Padding="10,6" Click="Back" ToolTip="上一时段"/><TextBlock Name="Range" FontSize="17" FontWeight="DemiBold" VerticalAlignment="Center" Margin="8,0"/><Button Content="❯" Padding="10,6" Click="Forward" ToolTip="下一时段"/><Button Content="今天" Foreground="#116657" Click="Today"/></StackPanel>
+   </DockPanel></local:Glass>
+   <local:Glass x:Name="Editor" Visibility="Collapsed" Grid.Row="1" Margin="0,12,0,0"  CornerRadius="12" Padding="16,12"><StackPanel Orientation="Horizontal">
+    <DatePicker Name="D1" Width="150"/><TextBox Name="T1" Width="72" Text="00:00"/><TextBlock Text="至" Margin="12,0" VerticalAlignment="Center"/><DatePicker Name="D2" Width="150"/><TextBox Name="T2" Width="72" Text="00:00"/><Button Content="查看统计" Background="#116657" Foreground="White" Margin="16,0,0,0" Click="Apply"/><Button Content="取消" Click="Cancel"/>
+   </StackPanel></local:Glass>
+   <Grid Grid.Row="2" Name="Body" Margin="0,16,0,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid Name="Summary"><Grid.ColumnDefinitions><ColumnDefinition Width="1.16*"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <local:Glass Dark="True" CornerRadius="16" Padding="20,16" Margin="0,0,10,0" ToolTip="本次系统启动以来的清醒时间，不随所选日期变化"><StackPanel><TextBlock Text="本次开机 · 不含睡眠" Foreground="#D2F6E7" FontSize="13"/><TextBlock Name="Boot" Style="{StaticResource num}" Foreground="White"/></StackPanel></local:Glass>
+     <local:Glass Grid.Column="1"  CornerRadius="16" Padding="20,16" Margin="2,0,8,0"><StackPanel><TextBlock Text="所选时段 · 已记录" Style="{StaticResource sub}"/><TextBlock Name="Total" Style="{StaticResource num}"/></StackPanel></local:Glass>
+     <local:Glass Grid.Column="2"  CornerRadius="16" Padding="20,16" Margin="4,0,6,0"><StackPanel><TextBlock Text="应用焦点" Style="{StaticResource sub}"/><TextBlock Name="FocusTime" Foreground="#08765C" Style="{StaticResource num}"/></StackPanel></local:Glass>
+     <local:Glass Grid.Column="3"  CornerRadius="16" Padding="20,16" Margin="6,0,0,0"><StackPanel><TextBlock Text="桌面 / 无焦点" Style="{StaticResource sub}"/><TextBlock Name="Idle" Style="{StaticResource num}"/></StackPanel></local:Glass>
+    </Grid>
+    <local:Glass Grid.Row="1" x:Name="Trend"  CornerRadius="16" Padding="20,16" Margin="0,16,0,0"><DockPanel>
+     <DockPanel DockPanel.Dock="Top"><TextBlock Text="使用分布" FontWeight="DemiBold" FontSize="16"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Ellipse Fill="#1C9879" Width="10" Height="10"/><TextBlock Text="  应用焦点     " Style="{StaticResource sub}"/><Ellipse Fill="#F1B758" Width="10" Height="10"/><TextBlock Text="  桌面 / 无焦点" Style="{StaticResource sub}"/></StackPanel></DockPanel>
+     <UniformGrid Name="Chart" Rows="1" Height="136" Margin="0,12,0,0"/>
+    </DockPanel></local:Glass>
+    <local:Glass Grid.Row="2"  CornerRadius="16" Padding="20,12" Margin="0,16,0,0"><DockPanel>
+     <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <TextBlock Name="Heading" FontSize="16" FontWeight="DemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+      <Button Grid.Column="1" HorizontalAlignment="Right" Name="More" Content="查看运行明细  →" Foreground="#11745B" Click="Page"/>
+      <Grid Grid.Column="1" Name="Filters" Visibility="Collapsed">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="2*" MaxWidth="256" MinWidth="148"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBox Grid.Column="1" Name="Search" Style="{StaticResource AppSearch}"
+                AutomationProperties.Name="搜索应用" ToolTip="输入应用名称或进程名，按 Esc 清空" PreviewKeyDown="SearchKeys"/>
+       <ComboBox Grid.Column="2" Name="Order" DropDownOpened="OrderPopupOpened" Style="{StaticResource AppOrder}" Margin="12,0,0,0" Width="160" SelectedIndex="0"
+                 AutomationProperties.Name="应用排序" ToolTip="选择排序方式 (Alt+↓)">
+        <ComboBoxItem>按运行时长</ComboBoxItem><ComboBoxItem>按焦点时长</ComboBoxItem><ComboBoxItem>按后台时长</ComboBoxItem><ComboBoxItem>按焦点占比</ComboBoxItem>
+       </ComboBox>
+      </Grid>
+     </Grid>
+     <Grid DockPanel.Dock="Top" Name="Columns" Margin="0,0,16,4"/>
+     <Grid><ScrollViewer Name="Scroller" VerticalScrollBarVisibility="Auto"><StackPanel Name="Rows" Margin="0,0,12,0"/></ScrollViewer><TextBlock Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource sub}"/></Grid>
+    </DockPanel></local:Glass>
+   </Grid>
+  </Grid>
+ </DockPanel>
+</Window>

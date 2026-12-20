@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时叶 · 浏览器助手</title><link rel="stylesheet" href="popup.css"><script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon48.png" width="40" height="40" alt="">
+    <div><h1>时叶</h1><span>浏览器助手</span></div>
+    <div id="badge" role="status">连接中</div>
+  </header>
+  <main>
+    <section id="connection">
+      <h2 id="heading">正在检查连接</h2>
+      <p id="status" aria-live="polite">正与本机时叶确认配对状态。</p>
+      <button type="button" id="retry" hidden>重新连接</button>
+    </section>
+    <form id="form" autocomplete="off">
+      <label for="code">桌面配对码</label>
+      <div class="input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3M5 10h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm7 4v3"/></svg>
+        <input type="password" id="code" placeholder="粘贴时叶生成的配对码" autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="error">
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <label id="choiceLabel" for="choice">浏览器</label>
+      <div id="picker">
+        <button type="button" id="choice" aria-haspopup="listbox" aria-expanded="false" aria-controls="options">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2Q3 12 12 22Q21 12 12 2"/></svg><span>自动识别</span><svg id="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="options" role="listbox" aria-labelledby="choiceLabel" hidden></div>
+      </div>
+      <div class="actions"><button id="forget" type="button" hidden>解除配对</button><button type="submit" id="save" disabled>配对并启用</button></div>
+    </form>
+  </main>
+  <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 4v6q0 6-9 10-9-4-9-10V6ZM8 12l3 3 5-6"/></svg><p>仅向本机发送焦点网页的域名和连接标识。<br>不发送标题、网址路径或参数，不统计隐身窗口。</p></footer>
+</body>
+</html>
