@@ -8,13 +8,20 @@ Windows 桌面应用与网页使用时长统计工具。区分窗口打开、获
 
 | 文件 | 说明 |
 | --- | --- |
-| `TimeLeaf-Setup-3.3.2.exe` | 安装版，内置 .NET 运行库，默认请求管理员权限 |
-| `TimeLeaf-Setup-3.3.2-NoRuntime.exe` | 精简安装版，不内置运行库，需预先安装 .NET 9 Desktop Runtime 和 ASP.NET Core Runtime 9（x64） |
-| `TimeLeaf-Portable-3.3.2-Runtime.zip` | 便携版，内置运行库；解压后运行 `TimeLeaf.exe`，普通用户权限 |
-| `TimeLeaf-Portable-3.3.2-NoRuntime.zip` | 便携版，不内置运行库；运行要求同精简安装版 |
+| `TimeLeaf-Setup-3.3.3.exe` | 安装版，内置 .NET 运行库，默认请求管理员权限 |
+| `TimeLeaf-Setup-3.3.3-NoRuntime.exe` | 精简安装版，不内置运行库，需预先安装 .NET 9 Desktop Runtime 和 ASP.NET Core Runtime 9（x64） |
+| `TimeLeaf-Portable-3.3.3-Runtime.zip` | 便携版，内置运行库；解压后运行 `TimeLeaf.exe`，普通用户权限 |
+| `TimeLeaf-Portable-3.3.3-NoRuntime.zip` | 便携版，不内置运行库；运行要求同精简安装版 |
 | `TimeLeaf-Browser-1.0.0.zip` | Chrome / Edge 浏览器助手扩展 |
 
 升级安装版前请先从托盘选择 **退出并停止记录**，并停止使用旧 MCP 进程的客户端。支持从 3.1.0 至 3.2.2 的已安装版本原目录覆盖升级。自行构建的程序默认无数字签名。
+
+## 界面
+<img width="1071" height="753" alt="image" src="https://github.com/user-attachments/assets/110f894a-9698-4930-82ad-254b9d715557" />
+<img width="1071" height="753" alt="image" src="https://github.com/user-attachments/assets/090c23a2-4019-4a0b-b8ed-3ececb27eea6" />
+<img width="1046" height="799" alt="image" src="https://github.com/user-attachments/assets/81838fae-6413-4715-a996-2bf80b610b18" />
+<img width="653" height="80" alt="image" src="https://github.com/user-attachments/assets/131ee2ba-3ee1-4fed-b4bb-84695427d83e" />
+
 
 ## 功能
 
@@ -72,4 +79,4 @@ python LeafBrowserTest/popup_test.py
 
 安装版默认数据目录为 `%LOCALAPPDATA%\TimeLeaf`，备用目录为 `%USERPROFILE%\TimeLeafData`；便携版使用程序目录下的 `Data` / `Data-Backup`。设置、统计日志和自动备份都保存在本机，不上传云端。原始统计日志不是加密数据库；日常加密备份的密钥由 Windows 当前用户 DPAPI 自动保护，无需用户密码，因此只能在创建它的同一 Windows 用户和电脑上解密，请保留数据目录中的 `backup.key`；如需跨设备迁移，请使用可设置迁移密码的跨设备备份。扩展配对码保存在扩展本地存储。桌面连接配置和备份密钥使用 Windows 当前用户 DPAPI 保护。
 
-仓库只保存源码和必需资源，不包含构建产物、个人数据、证书或密钥。发布时将构建出的安装包、便携包和扩展 ZIP 作为 GitHub Release 附件。本项目尚未指定默认开源许可证，发布前请添加你希望使用的 `LICENSE` 文件。随程序分发的第三方组件遵循各自的许可与声明。
+软件主要由大肥鱼完成
