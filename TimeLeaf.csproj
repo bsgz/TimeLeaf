@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms><Nullable>enable</Nullable>
+    <PublishSingleFile>true</PublishSingleFile><SelfContained>false</SelfContained><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ServerGarbageCollection>false</ServerGarbageCollection><ConcurrentGarbageCollection>false</ConcurrentGarbageCollection><RetainVMGarbageCollection>false</RetainVMGarbageCollection>
+    <Version>3.3.3</Version><Product>时叶 TimeLeaf</Product>
+    <DefineConstants Condition="'$(MenuTest)'=='true'">$(DefineConstants);MENUTEST</DefineConstants>
+    <DefineConstants Condition="'$(PortableMode)'=='true'">$(DefineConstants);PORTABLE</DefineConstants>
+    <ApplicationManifest Condition="'$(MenuTest)'!='true'">app.manifest</ApplicationManifest>
+    <ApplicationIcon>leaf.ico</ApplicationIcon><DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App"/><Resource Include="Hills.jpg"/></ItemGroup>
+</Project>
