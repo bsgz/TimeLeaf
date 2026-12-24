@@ -1,0 +1,43 @@
+# .NET and IDE
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+*.wixpdb
+# Python and test output
+__pycache__/
+*.py[cod]
+*.log
+*-error.txt
+.timeleaf-build-*/
+# Built packages
+/dist/
+*.zip
+*.exe
+*.dll
+*.msi
+**/_metadata/
+# Local usage and secrets
+*.summary
+*.pfx
+*.p12
+*.pem
+*.key
+.env*
+connections.dat
+AppCatalog/
+wallpaper.jpg
+appearance.txt
+Thumbs.db
+.DS_Store
+
+# Runtime backups and temporary restore files
+*.tleaf
+Backups/
+.restore-*/
+*.tmp
+backup.key
+backup.secret

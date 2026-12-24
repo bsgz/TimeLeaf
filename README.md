@@ -2,29 +2,25 @@
 
 Windows 桌面应用与网页使用时长统计工具。区分窗口打开、获得焦点、后台和桌面时间；支持浏览器网站明细、Windows 使用时长通知、加密备份与恢复、可自定义范围的明文统计导出，以及 MCP / REST 只读查询。
 
-**版本 3.3.2** · Windows 10/11 x64 · C# / WPF · Manifest V3 · MCP stdio · REST API
+**版本 3.6.0** · Windows 10/11 x64 · C# / WPF · Manifest V3 · MCP stdio · REST API
 
 ## 发行文件
 
 | 文件 | 说明 |
 | --- | --- |
-| `TimeLeaf-Setup-3.3.3.exe` | 安装版，内置 .NET 运行库，默认请求管理员权限 |
-| `TimeLeaf-Setup-3.3.3-NoRuntime.exe` | 精简安装版，不内置运行库，需预先安装 .NET 9 Desktop Runtime 和 ASP.NET Core Runtime 9（x64） |
-| `TimeLeaf-Portable-3.3.3-Runtime.zip` | 便携版，内置运行库；解压后运行 `TimeLeaf.exe`，普通用户权限 |
-| `TimeLeaf-Portable-3.3.3-NoRuntime.zip` | 便携版，不内置运行库；运行要求同精简安装版 |
+| `TimeLeaf-Setup-3.6.0.exe` | 安装版，内置 .NET 运行库，默认请求管理员权限 |
+| `TimeLeaf-Setup-3.6.0-NoRuntime.exe` | 精简安装版，不内置运行库，需预先安装 .NET 9 Desktop Runtime 和 ASP.NET Core Runtime 9（x64） |
+| `TimeLeaf-Portable-3.6.0-Runtime.zip` | 便携版，内置运行库；解压后运行 `TimeLeaf.exe`，普通用户权限 |
+| `TimeLeaf-Portable-3.6.0-NoRuntime.zip` | 便携版，不内置运行库；运行要求同精简安装版 |
 | `TimeLeaf-Browser-1.0.0.zip` | Chrome / Edge 浏览器助手扩展 |
 
 升级安装版前请先从托盘选择 **退出并停止记录**，并停止使用旧 MCP 进程的客户端。支持从 3.1.0 至 3.2.2 的已安装版本原目录覆盖升级。自行构建的程序默认无数字签名。
 
-## 界面
-<img width="1071" height="753" alt="image" src="https://github.com/user-attachments/assets/110f894a-9698-4930-82ad-254b9d715557" />
-<img width="1071" height="753" alt="image" src="https://github.com/user-attachments/assets/090c23a2-4019-4a0b-b8ed-3ececb27eea6" />
-<img width="1046" height="799" alt="image" src="https://github.com/user-attachments/assets/81838fae-6413-4715-a996-2bf80b610b18" />
-<img width="653" height="80" alt="image" src="https://github.com/user-attachments/assets/131ee2ba-3ee1-4fed-b4bb-84695427d83e" />
-
-
 ## 功能
 
+- **可热切换皮肤**：内置「晨雾玻璃」「蔚蓝档案」「终末地」三套皮肤。「晨雾玻璃」保留原有毛玻璃、自定义背景和中性配色；「蔚蓝档案」采用藏青与天蓝按钮、黄色强调、几何网格背景、简洁白卡和独立主标题标志；「终末地」采用纸白与墨色、单一酸性黄强调色、深色顶栏、直角面板、细线分区、等高线纸面与等宽数字。皮肤以标准化 JSON Token 清单定义，保存在 `preferences.json`，在「设置 → 界面皮肤」中切换立即生效，无需重启。支持导入 `.leafskin` / JSON 皮肤包、导出当前皮肤；开发规范见 [SKIN_DEVELOPMENT.md](SKIN_DEVELOPMENT.md)。
+- **界面重构**：采用中性灰白表面、单一深绿色强调色、统一的 8px 间距节奏、等宽指标卡片、等宽数字与更细的图表柱，移除非必要的彩色描边、短语重复和默认日期控件。
+- **低内存后台运行**：隐藏到托盘或最小化后释放界面列表、图表和背景缓存，并调用 Windows 工作集回收；重新打开窗口会自动恢复，不影响统计、浏览器同步和通知。
 - **使用概览**：本次开机清醒时间、所选时段已记录时间、焦点时间、桌面/无焦点时间、分时分布与焦点排行。
 - **应用运行明细**：按窗口统计打开、焦点、后台时长及占比；支持搜索、排序、右键修改显示名称；浏览器应用可展开查看具体网站使用时长。时间范围支持日、周、月、年和精确到分钟的任意自定义区间。
 - **使用时长通知**：通过 Windows 通知中心显示，包含本次开机清醒时长与今日累计记录时长。可开启/关闭并自定义通知间隔（1–1440 分钟）；以清醒时间计算，睡眠期间不触发。
@@ -69,7 +65,7 @@ python LeafBrowserTest/popup_test.py
 
 | 路径 | 用途 |
 | --- | --- |
-| [TimeLeaf](TimeLeaf/) | 桌面端、采集器、日志、界面、通知、加密备份、明文导出、网站管理与只读接口 |
+| [TimeLeaf](TimeLeaf/) | 桌面端、采集器、日志、皮肤系统（`Skins/*.json`、导入与导出）、界面、通知、加密备份、明文导出、网站管理与只读接口 |
 | [LeafMcp](LeafMcp/) | 不提权的 MCP stdio 控制台入口 |
 | [LeafBrowser](LeafBrowser/) | Chrome / Edge 扩展源码、图标和弹窗 |
 | [LeafSetup](LeafSetup/) | EXE 安装器、卸载器、自启助手、便携说明与接入文档 |
@@ -77,6 +73,8 @@ python LeafBrowserTest/popup_test.py
 
 ## 数据、隐私和许可
 
+界面主题与 BA 风格主标题标志的来源及许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
 安装版默认数据目录为 `%LOCALAPPDATA%\TimeLeaf`，备用目录为 `%USERPROFILE%\TimeLeafData`；便携版使用程序目录下的 `Data` / `Data-Backup`。设置、统计日志和自动备份都保存在本机，不上传云端。原始统计日志不是加密数据库；日常加密备份的密钥由 Windows 当前用户 DPAPI 自动保护，无需用户密码，因此只能在创建它的同一 Windows 用户和电脑上解密，请保留数据目录中的 `backup.key`；如需跨设备迁移，请使用可设置迁移密码的跨设备备份。扩展配对码保存在扩展本地存储。桌面连接配置和备份密钥使用 Windows 当前用户 DPAPI 保护。
 
-软件主要由大肥鱼完成
+仓库只保存源码和必需资源，不包含构建产物、个人数据、证书或密钥。发布时将构建出的安装包、便携包和扩展 ZIP 作为 GitHub Release 附件。本项目尚未指定默认开源许可证，发布前请添加你希望使用的 `LICENSE` 文件。随程序分发的第三方组件遵循各自的许可与声明。

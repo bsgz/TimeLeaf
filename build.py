@@ -75,7 +75,9 @@ def add_assets(app, self_contained, portable=False):
         if file.suffix in ('.json', '.png', '.js', '.html', '.css', '.svg', '.md'):
             shutil.copyfile(file, extension / file.name)
     for file in ('Guide.md', 'openapi.json'):
-        shutil.copyfile(file, app / file)
+        shutil.copyfile(file, app / Path(file).name)
+    shutil.copyfile(ROOT / 'THIRD-PARTY-NOTICES.md', app / 'THIRD-PARTY-NOTICES.md')
+    shutil.copyfile(ROOT / 'SKIN_DEVELOPMENT.md', app / 'SKIN_DEVELOPMENT.md')
     if portable:
         shutil.copyfile('Portable.txt', app / 'Portable-README.txt')
 
@@ -165,7 +167,11 @@ def test_build(portable=False):
     if portable:
         extra += ['-p:ApplicationManifest=app.portable.manifest']
     publish('../TimeLeaf/TimeLeaf.csproj', folder, *extra, self_contained=False, portable=portable)
-    run(Path(folder / 'TimeLeaf.exe').resolve(), '--test')
+    # Give the smoke build a distinct process name so a running installed TimeLeaf
+    # window cannot be mistaken for the test window during capture assertions.
+    probe = folder / 'LeafSmoke.exe'
+    shutil.copyfile(folder / 'TimeLeaf.exe', probe)
+    run(probe.resolve(), '--test')
 
 
 def build(output, test):
@@ -185,7 +191,22 @@ def build(output, test):
         for file in sorted(extension.iterdir()):
             archive.write(file, file.name)
     shutil.copyfile(plugin, output / plugin)
+    shutil.copyfile(ROOT / 'SKIN_DEVELOPMENT.md', output / 'SKIN_DEVELOPMENT.md')
     print('Built:', output / plugin)
+    export_skin(output, 'bluearchive', True)
+    export_skin(output, 'endfield', False)
+
+
+def export_skin(output, name, with_logo):
+    source = ROOT / 'TimeLeaf' / 'Skins' / (name + '.json')
+    manifest = json.loads(source.read_text('utf-8'))
+    label = 'BlueArchive' if name == 'bluearchive' else 'Endfield'
+    package = output / f'TimeLeaf-Skin-{label}-{VERSION}.leafskin'
+    with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr('skin.json', json.dumps(manifest, ensure_ascii=False, indent=2))
+        if with_logo:
+            archive.write(ROOT / 'TimeLeaf' / 'BaLogo.png', 'logo.png')
+    print('Built:', package)
 
 
 if __name__ == '__main__':
