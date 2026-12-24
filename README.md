@@ -16,6 +16,13 @@ Windows 桌面应用与网页使用时长统计工具。区分窗口打开、获
 
 升级安装版前请先从托盘选择 **退出并停止记录**，并停止使用旧 MCP 进程的客户端。支持从 3.1.0 至 3.2.2 的已安装版本原目录覆盖升级。自行构建的程序默认无数字签名。
 
+## 界面
+<img width="1066" height="793" alt="image" src="https://github.com/user-attachments/assets/a9e31a30-7a71-494d-97bd-4b535090768c" />
+<img width="1066" height="793" alt="image" src="https://github.com/user-attachments/assets/3af71663-3703-4a2c-b134-e9c51741c177" />
+<img width="1066" height="793" alt="image" src="https://github.com/user-attachments/assets/4759b857-dfbe-4f8b-b186-ddf15371b72f" />
+<img width="1066" height="793" alt="image" src="https://github.com/user-attachments/assets/15522987-e581-4b58-b4cc-1e4f9ad3986a" />
+<img width="658" height="80" alt="image" src="https://github.com/user-attachments/assets/1979662e-3cb2-4cb2-8aef-9794ed3949c5" />
+
 ## 功能
 
 - **可热切换皮肤**：内置「晨雾玻璃」「蔚蓝档案」「终末地」三套皮肤。「晨雾玻璃」保留原有毛玻璃、自定义背景和中性配色；「蔚蓝档案」采用藏青与天蓝按钮、黄色强调、几何网格背景、简洁白卡和独立主标题标志；「终末地」采用纸白与墨色、单一酸性黄强调色、深色顶栏、直角面板、细线分区、等高线纸面与等宽数字。皮肤以标准化 JSON Token 清单定义，保存在 `preferences.json`，在「设置 → 界面皮肤」中切换立即生效，无需重启。支持导入 `.leafskin` / JSON 皮肤包、导出当前皮肤；开发规范见 [SKIN_DEVELOPMENT.md](SKIN_DEVELOPMENT.md)。
@@ -77,4 +84,4 @@ python LeafBrowserTest/popup_test.py
 
 安装版默认数据目录为 `%LOCALAPPDATA%\TimeLeaf`，备用目录为 `%USERPROFILE%\TimeLeafData`；便携版使用程序目录下的 `Data` / `Data-Backup`。设置、统计日志和自动备份都保存在本机，不上传云端。原始统计日志不是加密数据库；日常加密备份的密钥由 Windows 当前用户 DPAPI 自动保护，无需用户密码，因此只能在创建它的同一 Windows 用户和电脑上解密，请保留数据目录中的 `backup.key`；如需跨设备迁移，请使用可设置迁移密码的跨设备备份。扩展配对码保存在扩展本地存储。桌面连接配置和备份密钥使用 Windows 当前用户 DPAPI 保护。
 
-仓库只保存源码和必需资源，不包含构建产物、个人数据、证书或密钥。发布时将构建出的安装包、便携包和扩展 ZIP 作为 GitHub Release 附件。本项目尚未指定默认开源许可证，发布前请添加你希望使用的 `LICENSE` 文件。随程序分发的第三方组件遵循各自的许可与声明。
+软件由10%的能工智人和90%人工智能以及30块钱的白饭完成
